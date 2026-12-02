@@ -6,6 +6,7 @@ from fastapi import HTTPException, status
 from starlette.responses import RedirectResponse, JSONResponse, Response
 
 import schemas
+from chalicelib.core import oidc
 from chalicelib.core import scope
 from chalicelib.core import signup
 from chalicelib.core import tenants, users, projects, license
@@ -35,7 +36,8 @@ async def get_all_signup():
                      "sso": None,
                      "ssoProvider": None,
                      "enforceSSO": None,
-                     "edition": license.EDITION}}
+                     "edition": license.EDITION,
+                     **oidc.auth_details()}}
 
 
 if not tenants.tenants_exists_sync(use_pool=False):

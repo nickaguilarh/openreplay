@@ -17,7 +17,7 @@ from chalicelib.utils import pg_client, ch_client
 from chalicelib.utils import env_secrets
 from chalicelib.utils.log import sanitize
 from crons import core_crons, core_dynamic_crons
-from routers import core, core_dynamic
+from routers import core, core_dynamic, oidc
 from routers.subs import health, spot, mcp
 
 loglevel = config("LOGLEVEL", default=logging.WARNING)
@@ -156,3 +156,5 @@ app.include_router(spot.app_apikey)
 
 app.include_router(mcp.app)
 app.include_router(mcp.public_app)
+
+app.include_router(oidc.public_app)
