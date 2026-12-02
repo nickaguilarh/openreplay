@@ -16,19 +16,32 @@ const SSOLogin = ({ authDetails, enforceSSO = false }: SSOLoginProps) => {
   const { t } = useTranslation();
   const { isSSOSupported } = userStore;
 
+  // `ssoUrl` is provided by the OIDC login of the open-source API; SAML (ee) keeps its own path.
   const getSSOLink = () =>
-    window !== window.top
-      ? `${window.location.origin}/api/sso/saml2?iFrame=true`
-      : `${window.location.origin}/api/sso/saml2`;
+    authDetails.ssoUrl
+      ? `${window.location.origin}${authDetails.ssoUrl}`
+      : window !== window.top
+        ? `${window.location.origin}/api/sso/saml2?iFrame=true`
+        : `${window.location.origin}/api/sso/saml2`;
 
   const ssoLink = getSSOLink();
   const ssoButtonText = `${t('Login with SSO')} ${
     authDetails.ssoProvider ? `(${authDetails.ssoProvider})` : ''
   }`;
 
+  const ssoError = new URLSearchParams(window.location.search).get('ssoError');
+  const errorMessage = ssoError ? (
+    <div className="text-red text-center">
+      {t('SSO login failed')} ({ssoError})
+    </div>
+  ) : null;
+
   if (enforceSSO) {
     return (
-      <div className={cn('flex items-center w-96 justify-center my-8')}>
+      <div
+        className={cn('flex flex-col items-center w-96 justify-center my-8')}
+      >
+        {errorMessage}
         <a href={ssoLink} rel="noopener noreferrer">
           <Button type="primary">{ssoButtonText}</Button>
         </a>
@@ -38,6 +51,7 @@ const SSOLogin = ({ authDetails, enforceSSO = false }: SSOLoginProps) => {
 
   return (
     <div className={cn(stl.sso, 'py-2 flex flex-col items-center')}>
+      {errorMessage}
       {authDetails.sso ? (
         <a href={ssoLink} rel="noopener noreferrer">
           <Button type="text" htmlType="submit">

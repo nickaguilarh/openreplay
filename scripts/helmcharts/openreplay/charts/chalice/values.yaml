@@ -112,6 +112,32 @@ env:
   SCIM_AUTH_CODE_EXPIRE_SECONDS: "600"
   # comma-separated hosts /sso/scim/v2/authorize may redirect to; ".domain.com" matches sub-domains
   SCIM_ALLOWED_REDIRECT_HOSTS: ".okta.com,.oktapreview.com,.okta-emea.com"
+  # Login with an external OIDC / OAuth2 provider (community edition, see docs/oidc.md).
+  # Off unless OIDC_CLIENT_ID and OIDC_ISSUER (or explicit endpoints) are set; leave unset to keep it disabled.
+  # OIDC_ISSUER: ''
+  # OIDC_CLIENT_ID: ''
+  # OIDC_TOKEN_AUTH_METHOD: 'client_secret_basic'  # | client_secret_post | none
+  # OIDC_SCOPES: 'openid email profile'
+  # OIDC_REDIRECT_URI: ''  # default: <SITE_URL>/api/sso/oidc/callback
+  # OIDC_AUTHORIZATION_URL: ''
+  # OIDC_TOKEN_URL: ''
+  # OIDC_USERINFO_URL: ''
+  # OIDC_JWKS_URI: ''
+  # OIDC_PROVIDER: 'generic'  # | github
+  # OIDC_PROVIDER_NAME: ''
+  # OIDC_MODE: 'auto'  # | oidc | oauth2
+  # OIDC_ENFORCE: 'false'
+  # OIDC_ALLOWED_DOMAINS: ''
+  # OIDC_AUTO_CREATE_USERS: 'true'
+  # OIDC_ALLOW_UNVERIFIED_EMAIL: 'false'
+  # OIDC_ADMIN_GROUP: ''
+  # OIDC_GROUPS_CLAIM: 'groups'
+  # OIDC_EMAIL_CLAIM: 'email'
+# The client secret must not live in values: put it in the Secret named by `existingSecret`
+# (or global.orAppSecrets.existingSecret, default "or-secrets") and map the env var to the key in it:
+# existingSecret: or-secrets
+# secretEnv:
+#   OIDC_CLIENT_SECRET: oidc-client-secret
 
 
 nodeSelector: {}
