@@ -498,6 +498,18 @@ export class OnloadStyleSheet extends PromiseQueue<CSSStyleSheet> {
   static fromStyleElement(node: StyleElement) {
     return new OnloadStyleSheet(
       new Promise((resolve, reject) => {
+        /**
+         * An inline <style> already attached to the document has its sheet
+         * right away, and its `load` event may have fired before this listener
+         * is added. Chromium still delivers the event if the listener is added
+         * before the next animation frame; Safari/WebKit does not, so every
+         * queued insertRule would never be applied and the replay renders
+         * unstyled. Resolve immediately when the sheet exists.
+         */
+        if (node.sheet) {
+          resolve(node.sheet);
+          return;
+        }
         node.addEventListener('load', () => {
           const { sheet } = node;
           if (sheet) {
