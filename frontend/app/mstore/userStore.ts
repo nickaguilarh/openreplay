@@ -686,6 +686,7 @@ type AuthDetails = {
   tenants: boolean;
   sso: string | null;
   ssoProvider: string | null;
+  ssoUrl?: string;
   enforceSSO: boolean | null;
   edition?: 'foss' | 'ee' | 'msaas';
 };

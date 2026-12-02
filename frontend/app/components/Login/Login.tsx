@@ -83,6 +83,11 @@ function Login({
     }
     if (jwt) {
       setJwt({ jwt, spotJwt });
+      // set by the OIDC callback; same-site relative paths only
+      const returnTo = params.get('returnTo');
+      if (returnTo && /^\/(?![/\\])/.test(returnTo)) {
+        history.replace(returnTo);
+      }
     }
   }, []);
 

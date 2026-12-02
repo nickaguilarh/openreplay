@@ -799,6 +799,7 @@
   "Having trouble logging in?": "Having trouble logging in?",
   "Reset password": "Reset password",
   "Login with SSO": "Login with SSO",
+  "SSO login failed": "SSO login failed",
   "SSO has not been configured.": "SSO has not been configured.",
   "Please reach out to your admin.": "Please reach out to your admin.",
   "Identify Users": "Identify Users",
